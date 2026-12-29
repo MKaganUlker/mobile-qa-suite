@@ -1,0 +1,16 @@
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["F811"]  # pytest-bdd step functions share short names
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+bdd_features_base_dir = "features/"
+markers = [
+    "smoke: the few checks to run first",
+    "known_bug: describes correct behaviour the app does not have yet; reported in the README",
+]
