@@ -40,8 +40,9 @@ class Screen:
     def tap_text(self, text: str) -> None:
         self.wait.until(ec.element_to_be_clickable(self.by_text(text))).click()
 
-    def shows_text(self, text: str) -> bool:
-        return bool(self.driver.find_elements(*self.by_text(text)))
+    def confirm(self) -> None:
+        """The button that agrees in any Android dialog, whatever it is called."""
+        self.wait.until(ec.element_to_be_clickable((AppiumBy.ID, "android:id/button1"))).click()
 
     def scroll_to(self, name: str) -> WebElement:
         """Scrolls the page, not a list inside it, until the element is on screen."""

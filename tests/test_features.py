@@ -64,7 +64,7 @@ def log_in(driver, user, password):
 def log_out(driver):
     header = Header(driver)
     header.menu_entry("Log Out").click()
-    header.tap_text("LOGOUT")
+    header.confirm()
 
 
 @when(parsers.parse('I go to checkout and log in as "{user}"'))
@@ -145,8 +145,8 @@ def logged_in(driver):
 @then("I am logged out")
 def logged_out(driver):
     login = Login(driver)
-    login.wait.until(ec.visibility_of_element_located(login.by_text("You have successfully logged out.")))
-    login.tap_text("OK")
+    login.wait.until(ec.visibility_of_element_located(login.by_text("You are Successfully logged out.")))
+    login.confirm()
     assert login.find("loginBtn").is_displayed()
 
 
