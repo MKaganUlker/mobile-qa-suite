@@ -68,7 +68,8 @@ class Header(Screen):
         self.tap("cartRL")
 
     def open_menu(self) -> None:
-        self.tap("menuIV")
+        if not self.driver.find_elements(*self.by_id("menuRV")):
+            self.tap("menuIV")
         self.find("menuRV")
 
     def menu_entry(self, text: str) -> WebElement:

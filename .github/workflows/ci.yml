@@ -21,9 +21,14 @@ jobs:
       - run: pytest --generate-missing --feature features tests
 
   android:
+    name: android ${{ matrix.api }}
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 34] # Android 11 and 14
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,7 +47,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -52,7 +57,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: evidence
+          name: evidence-${{ matrix.api }}
           path: |
             evidence/
             appium.log

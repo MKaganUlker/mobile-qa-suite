@@ -139,14 +139,15 @@ def see_message(driver, message):
 @then("I am logged in")
 def logged_in(driver):
     Catalog(driver).find("productRV")
-    header = Header(driver)
-    assert header.menu_entry("Log Out").is_displayed()
-    driver.back()
+    assert Header(driver).menu_entry("Log Out").is_displayed()
 
 
 @then("I am logged out")
 def logged_out(driver):
-    assert Login(driver).find("loginBtn").is_displayed()
+    login = Login(driver)
+    login.wait.until(ec.visibility_of_element_located(login.by_text("You have successfully logged out.")))
+    login.tap_text("OK")
+    assert login.find("loginBtn").is_displayed()
 
 
 @then("I am not let in")
