@@ -126,7 +126,12 @@ class Cart(Screen):
         self.tap("removeBt")
 
     def is_empty(self) -> bool:
-        return self.find("noItemTitleTV").is_displayed()
+        self.wait.until(
+            ec.any_of(
+                *(ec.visibility_of_element_located(self.by_id(i)) for i in ("noItemTitleTV", "itemsTV"))
+            )
+        )
+        return bool(self.driver.find_elements(*self.by_id("noItemTitleTV")))
 
     def checkout(self) -> None:
         self.tap("cartBt")

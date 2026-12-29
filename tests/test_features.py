@@ -32,6 +32,22 @@ def add_to_cart(driver, quantity, product):
     Product(driver).add_to_cart(quantity)
 
 
+@given(parsers.parse('I have bought {quantity:d} of "{product}"'))
+def bought(driver, quantity, product):
+    add_to_cart(driver, quantity, product)
+    go_to_checkout(driver, "bod@example.com")
+    form = Form(driver)
+    form.fill({"fullName": "Rebecca Winter", "address1": "Mandorley 112", "city": "Truro"})
+    form.fill({"zip": "89750", "country": "United Kingdom"})
+    form.submit()
+    form.find("cardNumberET")
+    form.fill({"name": "Rebecca Winter", "cardNumber": "3258125675687891"})
+    form.fill({"expirationDate": "03/30", "securityCode": "123"})
+    form.submit()
+    Order(driver).place()
+    order_is_confirmed(driver)
+
+
 # --- when
 
 
@@ -144,10 +160,8 @@ def logged_in(driver):
 
 @then("I am logged out")
 def logged_out(driver):
-    login = Login(driver)
-    login.wait.until(ec.visibility_of_element_located(login.by_text("You are Successfully logged out.")))
-    login.confirm()
-    assert login.find("loginBtn").is_displayed()
+    assert Login(driver).find("loginBtn").is_displayed()
+    assert Header(driver).menu_entry("Log In").is_displayed()
 
 
 @then("I am not let in")

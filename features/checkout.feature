@@ -34,3 +34,10 @@ Feature: Checkout
       | zip      | 89750          |
       | country  | United Kingdom |
     Then the form asks for "Please provide your full name."
+
+  @known_bug
+  Scenario: The cart is empty after the purchase
+    Given the app is open
+    And I have bought 1 of "Sauce Labs Backpack"
+    When I open the cart
+    Then the cart is empty
